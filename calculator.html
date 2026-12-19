@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Порахуйте, скільки грошей ви втрачаєте щомісяця через помилки менеджерів на дзвінках.">
+  <title>Калькулятор втраченої виручки</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter+Tight:wght@700;800&display=swap">
+  <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
+      <p class="eyebrow" data-text="eyebrow">Калькулятор втрат</p>
+      <h1><span data-text="titleStart">Скільки грошей ви</span> <em data-text="titleAccent">втрачаєте</em> <span data-text="titleEnd">на дзвінках?</span></h1>
+      <p class="lead" data-text="lead">Введіть чотири цифри свого відділу продажів. Розрахунок займає 30 секунд і нікуди не надсилається.</p>
+    </header>
+    <div class="grid">
+      <section class="card inputs">
+        <div class="field">
+          <label for="calls" data-label="calls">Дзвінків з клієнтами на місяць</label>
+          <input class="number" id="calls" type="text" inputmode="numeric" autocomplete="off" value="1 000">
+          <input class="range" id="calls-range" type="range" min="50" max="20000" step="50" value="1000" aria-labelledby="calls-name">
+          <span id="calls-name" class="sr" data-label="calls">Дзвінків з клієнтами на місяць</span>
+        </div>
+        <div class="field">
+          <label for="check" data-label="check">Середній чек, грн</label>
+          <input class="number" id="check" type="text" inputmode="numeric" autocomplete="off" value="5 000">
+          <input class="range" id="check-range" type="range" min="100" max="200000" step="100" value="5000" aria-labelledby="check-name">
+          <span id="check-name" class="sr" data-label="check">Середній чек, грн</span>
+        </div>
+        <div class="field">
+          <label for="conv" data-label="conv">Конверсія дзвінка в продаж, %</label>
+          <input class="number" id="conv" type="text" inputmode="numeric" autocomplete="off" value="15">
+          <input class="range" id="conv-range" type="range" min="1" max="80" step="1" value="15" aria-labelledby="conv-name">
+          <span id="conv-name" class="sr" data-label="conv">Конверсія дзвінка в продаж, %</span>
+        </div>
+        <div class="field">
+          <label for="loss" data-label="loss">Угод, зірваних помилками менеджера, %</label>
+          <input class="number" id="loss" type="text" inputmode="numeric" autocomplete="off" value="20">
+          <input class="range" id="loss-range" type="range" min="5" max="50" step="1" value="20" aria-labelledby="loss-name">
+          <span id="loss-name" class="sr" data-label="loss">Угод, зірваних помилками менеджера, %</span>
+          <p class="hint" data-text="hint">Середнє за ринком — 15–25%. Змініть, якщо знаєте своє.</p>
+        </div>
+        <fieldset class="currency"><legend data-text="currency">Валюта</legend><label><input type="radio" name="cur" value="uah" checked><span>грн</span></label><label><input type="radio" name="cur" value="usd"><span>$</span></label><label><input type="radio" name="cur" value="eur"><span>€</span></label></fieldset>
+      </section>
+      <section class="card result">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 data-text="monthly">Ви втрачаєте щомісяця</h2>
+          <p class="big" id="month">850 000 грн</p>
+          <dl class="tiles">
+            <div><dt data-text="yearly">За рік</dt><dd id="year">10,2 млн грн</dd></div>
+            <div><dt data-text="deals">Зірваних угод / міс</dt><dd id="lost">170</dd></div>
+          </dl>
+        </div>
+        <h2 data-text="chart">Куди йдуть ваші дзвінки</h2>
+        <div class="bar" aria-hidden="true"><i id="bar-sales"></i><i id="bar-other"></i><i id="bar-lost"></i></div>
+        <ul class="legend"><li id="leg-sales"></li><li id="leg-other"></li><li id="leg-lost"></li></ul>
+        <p class="how" id="how">Як рахуємо: 1 000 дзвінків × 85% без продажу × 20% через помилки × 5 000 грн</p>
+        <a class="cta" href="#contact" data-demo-open data-text="cta">Отримати демо на своїх дзвінках →</a>
+        <button class="copy" type="button" id="copy" data-text="copy">Скопіювати посилання на розрахунок</button>
+        <p class="note" id="copy-status" role="status"></p>
+        <p class="note" data-text="note">Покажемо, на яких саме дзвінках ви втрачаєте. 2 тижні пілоту безкоштовно.</p>
+      </section>
+    </div>
+  </main>
+  <script src="calculator.js" defer></script>
+</body>
+</html>
